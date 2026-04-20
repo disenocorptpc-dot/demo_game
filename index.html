@@ -4,6 +4,11 @@
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <!-- Fix favicon 404 -->
 <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<!-- Mutear la advertencia de CDN de Tailwind -->
+<script>
+  const origWarn = console.warn;
+  console.warn = function() { if (arguments[0] && arguments[0].includes('cdn.tailwindcss.com')) return; origWarn.apply(console, arguments); };
+</script>
 <!-- The Tailwind CDN warning is harmless for quick prototypes like this -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
