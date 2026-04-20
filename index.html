@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html class="dark" lang="es"><head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<!-- Fix favicon 404 -->
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<!-- The Tailwind CDN warning is harmless for quick prototypes like this -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -11,122 +14,59 @@
         theme: {
           extend: {
             "colors": {
-                    "secondary-fixed-dim": "#d2bcff",
+                    "primary-container": "#ffd700",
+                    "on-primary-container": "#705e00",
                     "surface-dim": "#151024",
                     "surface-container-highest": "#363247",
-                    "on-surface-variant": "#d0c6ab",
-                    "tertiary-fixed": "#7df4ff",
-                    "secondary-container": "#56329b",
-                    "secondary": "#d2bcff",
-                    "on-error-container": "#ffdad6",
-                    "secondary-fixed": "#eaddff",
-                    "outline": "#999077",
-                    "on-secondary-fixed-variant": "#533099",
-                    "on-secondary-container": "#c6aaff",
-                    "tertiary-fixed-dim": "#00dbe9",
-                    "surface-tint": "#e9c400",
-                    "inverse-primary": "#705d00",
-                    "surface-container-lowest": "#0f0b1e",
-                    "outline-variant": "#4d4732",
-                    "background": "#151024",
-                    "primary-fixed-dim": "#e9c400",
-                    "surface-container-low": "#1d192c",
-                    "error": "#ffb4ab",
-                    "surface-variant": "#363247",
-                    "on-primary": "#3a3000",
-                    "inverse-surface": "#e7defa",
-                    "on-surface": "#e7defa",
-                    "on-background": "#e7defa",
-                    "surface": "#151024",
-                    "inverse-on-surface": "#322d42",
-                    "surface-container": "#211d31",
-                    "on-tertiary": "#00363a",
-                    "on-tertiary-fixed-variant": "#004f54",
-                    "tertiary-container": "#12f0ff",
-                    "primary-fixed": "#ffe16d",
-                    "surface-container-high": "#2b273c",
-                    "on-tertiary-container": "#006970",
-                    "surface-bright": "#3b364b",
-                    "on-primary-fixed-variant": "#544600",
-                    "primary-container": "#ffd700",
-                    "error-container": "#93000a",
-                    "on-secondary": "#3c1281",
-                    "on-primary-fixed": "#221b00",
-                    "tertiary": "#ddfcff",
-                    "primary": "#fff6df",
-                    "on-primary-container": "#705e00",
-                    "on-error": "#690005",
-                    "on-tertiary-fixed": "#002022",
-                    "on-secondary-fixed": "#24005a"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
             },
             "spacing": {
                     "gutter": "24px",
-                    "margin": "40px",
-                    "container-max": "1200px",
-                    "unit": "4px"
+                    "margin": "40px"
             },
             "fontFamily": {
                     "body-lg": ["Space Grotesk"],
-                    "headline-lg": ["Space Grotesk"],
-                    "label-pixel": ["monospace"],
-                    "body-md": ["Space Grotesk"],
-                    "headline-md": ["Space Grotesk"]
-            },
-            "fontSize": {
-                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.05em", "fontWeight": "400"}],
-                    "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                    "label-pixel": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
-                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                    "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    "headline-md": ["Space Grotesk"],
+                    "label-pixel": ["monospace"]
             }
           },
         },
       }
     </script>
 <style>
-      .clip-path-polygon-\[0_0\,100\%_0\,95\%_100\%\,0_100\%\] {
-        clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
-      }
-      .cursor-blink {
-        animation: blink 1s step-end infinite;
-      }
-      @keyframes blink {
-        from, to { opacity: 1; }
-        50% { opacity: 0; }
-      }
-      .glow-primary {
-        box-shadow: 0 0 15px rgba(233, 196, 0, 0.4);
-      }
+      .clip-path-polygon-\[0_0\,100\%_0\,95\%_100\%\,0_100\%\] { clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
+      .cursor-blink { animation: blink 1s step-end infinite; }
+      @keyframes blink { from, to { opacity: 1; } 50% { opacity: 0; } }
       .diagonal-grid {
         background-image: linear-gradient(45deg, rgba(233, 196, 0, 0.05) 25%, transparent 25%, transparent 50%, rgba(233, 196, 0, 0.05) 50%, rgba(233, 196, 0, 0.05) 75%, transparent 75%, transparent);
         background-size: 4px 4px;
       }
+      
+      /* Mobile optimizations */
+      @media (max-width: 768px) {
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.5); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #00dbe9; }
+      }
     </style>
 </head>
-<body class="bg-surface-container-lowest font-body-md text-on-surface overflow-hidden h-screen w-screen selection:bg-primary-container selection:text-on-primary-container">
+<body class="bg-surface-container-lowest text-[#e7defa] overflow-hidden h-screen w-screen selection:bg-primary-container selection:text-on-primary-container">
+
 <!-- Top AppBar Shell -->
-<header class="fixed top-0 left-0 w-full z-50 h-20 bg-slate-950/90 backdrop-blur-xl border-b-2 border-yellow-400/30 shadow-[0_4px_20px_rgba(255,215,0,0.15)] flex justify-between items-center px-10">
-<div class="font-['Space_Grotesk'] text-yellow-400 font-bold tracking-tighter text-xl border-2 border-yellow-400 px-3 py-1">
-            NEON_LOUNGE_01
-        </div>
+<header class="fixed top-0 left-0 w-full z-50 h-16 md:h-20 bg-slate-950/90 backdrop-blur-xl border-b-2 border-yellow-400/30 shadow-[0_4px_20px_rgba(255,215,0,0.15)] flex justify-between items-center px-4 md:px-10">
+<div class="font-['Space_Grotesk'] text-yellow-400 font-bold tracking-tighter text-lg md:text-xl border-2 border-yellow-400 px-2 md:px-3 py-1">
+    NEON_LOUNGE_01
+</div>
 <nav class="hidden md:flex items-center space-x-12 font-['Space_Grotesk'] uppercase tracking-[0.2em] text-sm">
 <a class="text-yellow-400 underline decoration-2 underline-offset-8" href="#">Dialogue</a>
 <a class="text-slate-500 hover:text-cyan-400 transition-colors" href="#">Archive</a>
-<a class="text-slate-500 hover:text-cyan-400 transition-colors" href="#">Inventory</a>
 </nav>
-<div class="flex items-center space-x-6 text-yellow-400">
-<span class="material-symbols-outlined hover:bg-cyan-400/10 hover:text-cyan-400 p-2 cursor-pointer transition-all active:scale-95" data-icon="settings">settings</span>
-<span class="material-symbols-outlined hover:bg-cyan-400/10 hover:text-cyan-400 p-2 cursor-pointer transition-all active:scale-95" data-icon="save">save</span>
+<div class="flex items-center space-x-2 md:space-x-6 text-yellow-400">
+<span class="material-symbols-outlined hover:bg-cyan-400/10 hover:text-cyan-400 p-2 cursor-pointer transition-all active:scale-95 text-xl md:text-2xl" >menu</span>
 </div>
 </header>
-<!-- Side NavBar Shell -->
-<aside class="fixed left-0 top-0 h-full w-72 z-40 pt-24 pb-10 bg-slate-950/80 backdrop-blur-lg border-r-2 border-yellow-400/40 shadow-[10px_0_30px_rgba(0,0,0,0.5)] flex flex-col hidden md:flex">
+
+<!-- Side NavBar Shell (Desktop Only) -->
+<aside class="fixed left-0 top-0 h-full w-72 z-40 pt-24 pb-10 bg-slate-950/80 backdrop-blur-lg border-r-2 border-yellow-400/40 shadow-[10px_0_30px_rgba(0,0,0,0.5)] flex-col hidden md:flex">
 <div class="px-8 mb-10">
 <div class="flex items-center space-x-4 mb-4">
 <div class="w-12 h-12 border-2 border-cyan-400 p-0.5">
@@ -137,99 +77,90 @@
 <div class="text-cyan-400/60 font-['Space_Grotesk'] text-[10px] tracking-widest uppercase">Level 12 Socialite</div>
 </div>
 </div>
-<div class="h-1 bg-surface-container-highest w-full mb-8">
-<div class="h-full bg-cyan-400 w-3/4 shadow-[0_0_8px_rgba(0,255,255,0.5)]"></div>
-</div>
-</div>
-<div class="flex flex-col space-y-2">
-<div class="flex items-center space-x-4 text-cyan-400/60 p-4 hover:bg-cyan-400/5 hover:border-l-4 hover:border-yellow-400 transition-all cursor-pointer">
-<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
-<span class="font-['Space_Grotesk'] font-medium uppercase text-xs tracking-widest">Inventory</span>
-</div>
-<div class="flex items-center space-x-4 bg-cyan-400 text-slate-950 p-4 clip-path-polygon-[0_0,100%_0,95%_100%,0_100%] cursor-default">
-<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
-<span class="font-['Space_Grotesk'] font-medium uppercase text-xs tracking-widest">Status</span>
-</div>
-<div class="flex items-center space-x-4 text-cyan-400/60 p-4 hover:bg-cyan-400/5 hover:border-l-4 hover:border-yellow-400 transition-all cursor-pointer">
-<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
-<span class="font-['Space_Grotesk'] font-medium uppercase text-xs tracking-widest">Archive</span>
-</div>
-<div class="flex items-center space-x-4 text-cyan-400/60 p-4 hover:bg-cyan-400/5 hover:border-l-4 hover:border-yellow-400 transition-all cursor-pointer">
-<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
-<span class="font-['Space_Grotesk'] font-medium uppercase text-xs tracking-widest">Systems</span>
-</div>
 </div>
 </aside>
+
 <!-- Main Scene Canvas -->
-<main class="relative h-screen w-screen bg-surface-dim overflow-hidden pl-0 md:pl-72 pt-20">
+<main class="relative h-screen w-screen bg-surface-dim overflow-hidden pl-0 md:pl-72 pt-16 md:pt-20">
+    
 <!-- Background Layer -->
 <div class="absolute inset-0 z-0">
-<img alt="Bar Interior" class="w-full h-full object-cover opacity-40 mix-blend-luminosity grayscale contrast-125" src="assets/bg.png"/>
+<img alt="Bar Interior" class="w-full h-full object-cover opacity-60 mix-blend-luminosity grayscale contrast-125" src="assets/bg.png"/>
 <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent opacity-90"></div>
-<div class="absolute inset-0 bg-slate-950/20 backdrop-blur-sm"></div>
+<div class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm"></div>
 <div class="absolute inset-0 diagonal-grid pointer-events-none opacity-20"></div>
 </div>
-<!-- Character Portrait Layer -->
-<div class="absolute bottom-0 left-0 md:left-72 z-10 w-full md:w-1/2 h-[819px] flex items-end justify-center pointer-events-none">
-<img alt="Stylish Character" class="h-full object-contain object-bottom mix-blend-screen drop-shadow-[0_0_40px_rgba(0,0,0,0.8)]" src="assets/sara.png"/>
+
+<!-- Character Portrait Layer (Optimized for mix-blend-screen to remove black bg) -->
+<div class="absolute bottom-[35vh] md:bottom-0 left-0 md:left-72 z-10 w-full md:w-1/2 h-[55vh] md:h-[819px] flex items-end justify-center pointer-events-none mix-blend-screen">
+<!-- We remove drop-shadow because it breaks mix-blend rendering on black backgrounds -->
+<img alt="Stylish Character" class="h-full object-contain object-bottom opacity-90" src="assets/sara.png"/>
 </div>
-<!-- Dialog UI Layer -->
-<div class="absolute bottom-28 left-0 right-0 z-30 px-margin pointer-events-none">
-<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-end gap-gutter pointer-events-auto">
+
+<!-- Dialog UI Layer (Mobile Friendly Stack) -->
+<div class="absolute bottom-20 md:bottom-28 left-0 right-0 z-30 px-3 md:px-margin pointer-events-none flex flex-col justify-end h-[60vh] md:h-auto">
+<div class="w-full max-w-[1200px] mx-auto flex flex-col md:flex-row items-end gap-3 md:gap-gutter pointer-events-auto h-full md:h-auto">
+    
 <!-- Main Dialogue Box -->
-<div class="flex-grow w-full bg-slate-950/80 backdrop-blur-md border-2 border-yellow-400 p-8 relative shadow-[0_0_30px_rgba(0,0,0,0.5)] min-h-[150px]">
+<div class="flex-grow w-full bg-slate-950/95 md:bg-slate-950/80 backdrop-blur-xl border-2 border-yellow-400 p-4 md:p-8 relative shadow-[0_0_30px_rgba(0,0,0,0.8)] min-h-[140px] md:min-h-[150px] overflow-y-auto custom-scrollbar">
 <div class="absolute top-0 left-0 w-2 h-2 bg-yellow-400"></div>
 <div class="absolute top-0 right-0 w-2 h-2 bg-yellow-400"></div>
 <div class="absolute bottom-0 left-0 w-2 h-2 bg-yellow-400"></div>
 <div class="absolute bottom-0 right-0 w-2 h-2 bg-yellow-400"></div>
-<div class="mb-4">
-<span class="bg-primary-container text-on-primary-container font-label-pixel text-label-pixel px-3 py-1 uppercase tracking-widest">
-                            SARA_VALENTINE
-                        </span>
+<div class="mb-2 md:mb-4">
+<span class="bg-[#ffd700] text-[#705e00] font-label-pixel text-[10px] md:text-sm px-2 py-1 uppercase tracking-widest">
+SARA_VALENTINE
+</span>
 </div>
-<div class="font-headline-md text-headline-md text-primary leading-relaxed" id="dialogue-text">
-                        Iniciando link neural... Estableciendo conexión con Gemini Cortex... <span class="text-yellow-400 inline-block w-4 h-8 bg-yellow-400 cursor-blink ml-2 align-middle"></span>
+<div class="font-['Space_Grotesk'] font-medium text-[15px] md:text-2xl text-[#fff6df] leading-relaxed" id="dialogue-text">
+Iniciando link neural... Estableciendo conexión con Gemini Cortex... <span class="text-yellow-400 inline-block w-4 h-6 md:h-8 bg-yellow-400 cursor-blink ml-2 align-middle"></span>
 </div>
 </div>
+
 <!-- Choice Box -->
-<div class="w-full md:w-[400px] bg-slate-950/90 backdrop-blur-md border-2 border-cyan-400 p-6 flex flex-col space-y-4 shadow-[0_0_30px_rgba(0,255,255,0.1)]">
-    <div id="choices-container" class="flex flex-col space-y-4">
-        <button onclick="sendOption('Solo busco compañía.')" class="group flex items-center text-left w-full transition-all">
-        <span class="material-symbols-outlined text-yellow-400 opacity-0 group-hover:opacity-100 -ml-6 transition-all duration-300">play_arrow</span>
-        <div class="border border-cyan-400/30 p-4 w-full group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors">
-        <span class="font-label-pixel text-xs text-cyan-400/60 group-hover:text-slate-900 block mb-1">OPTION 01</span>
-        <span class="font-body-lg text-body-lg">Solo busco compañía.</span>
-        </div>
-        </button>
-        <button onclick="sendOption('Busco un buen trago.')" class="group flex items-center text-left w-full transition-all">
-        <span class="material-symbols-outlined text-yellow-400 opacity-0 group-hover:opacity-100 -ml-6 transition-all duration-300">play_arrow</span>
-        <div class="border border-cyan-400/30 p-4 w-full group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors">
-        <span class="font-label-pixel text-xs text-cyan-400/60 group-hover:text-slate-900 block mb-1">OPTION 02</span>
-        <span class="font-body-lg text-body-lg">Busco un buen trago.</span>
+<div class="w-full md:w-[400px] bg-slate-950/95 md:bg-slate-950/90 backdrop-blur-xl border-2 border-cyan-400 p-3 md:p-6 flex flex-col space-y-2 md:space-y-4 shadow-[0_0_30px_rgba(0,255,255,0.15)] max-h-[40vh] md:max-h-none overflow-y-auto custom-scrollbar">
+    <div id="choices-container" class="flex flex-col space-y-2 md:space-y-4">
+        
+        <button onclick="sendOption('¿Qué sabes del asesinato corporativo?')" class="group flex items-center text-left w-full transition-all">
+        <span class="hidden md:block material-symbols-outlined text-yellow-400 opacity-0 group-hover:opacity-100 -ml-6 transition-all duration-300">play_arrow</span>
+        <div class="border border-cyan-400/30 p-2 md:p-4 w-full group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors bg-slate-900/50 md:bg-transparent">
+        <span class="font-label-pixel text-[10px] text-cyan-400/80 group-hover:text-slate-900 block mb-0.5">INVESTIGAR</span>
+        <span class="font-['Space_Grotesk'] text-[14px] md:text-body-lg">¿Qué sabes del asesinato?</span>
         </div>
         </button>
         
-        <form onsubmit="handleCustomInput(event)" class="mt-2 text-left w-full transition-all flex items-center">
-        <span class="material-symbols-outlined text-yellow-400 opacity-100 -ml-6 pr-1">play_arrow</span>
-        <input type="text" id="custom-input" placeholder="> Escribe tu propia respuesta..." class="border border-cyan-400/30 bg-slate-950/50 p-4 w-full text-cyan-400 focus:bg-cyan-400/10 focus:outline-none focus:border-yellow-400 font-body-lg text-body-lg transition-colors placeholder-cyan-400/30" />
+        <button onclick="sendOption('Necesito un trago, rápido.')" class="group flex items-center text-left w-full transition-all">
+        <span class="hidden md:block material-symbols-outlined text-yellow-400 opacity-0 group-hover:opacity-100 -ml-6 transition-all duration-300">play_arrow</span>
+        <div class="border border-cyan-400/30 p-2 md:p-4 w-full group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors bg-slate-900/50 md:bg-transparent">
+        <span class="font-label-pixel text-[10px] text-cyan-400/80 group-hover:text-slate-900 block mb-0.5">CASUAL</span>
+        <span class="font-['Space_Grotesk'] text-[14px] md:text-body-lg">Necesito un trago, rápido.</span>
+        </div>
+        </button>
+        
+        <!-- Input Text Pushed into choice box -->
+        <form onsubmit="handleCustomInput(event)" class="mt-1 md:mt-2 text-left w-full transition-all flex items-center">
+        <span class="hidden md:block material-symbols-outlined text-yellow-400 opacity-100 -ml-6 pr-1">play_arrow</span>
+        <input type="text" id="custom-input" placeholder="> Hack terminal..." class="border border-cyan-400/50 bg-slate-950/80 p-3 md:p-4 w-full text-cyan-400 focus:bg-cyan-400/20 focus:outline-none focus:border-yellow-400 font-['Space_Grotesk'] text-[14px] md:text-body-lg transition-colors placeholder-cyan-400/40" autocomplete="off" />
         </form>
+
     </div>
 </div>
 </div>
 </div>
 </main>
-<footer class="fixed bottom-0 left-0 w-full z-50 h-24 bg-slate-950/95 border-t-4 border-double border-yellow-400 shadow-[0_-10px_30px_rgba(255,215,0,0.1)] flex justify-around items-center px-10 pb-4">
-<button class="flex flex-col items-center justify-center text-yellow-400 scale-110 group transition-all">
-<span class="material-symbols-outlined text-2xl group-hover:text-cyan-400 transition-all duration-300">forum</span>
-<span class="font-['Space_Grotesk'] font-bold text-[10px] tracking-tighter uppercase mt-1">Dialogue</span>
+
+<footer class="md:hidden fixed bottom-0 left-0 w-full z-50 h-[4.5rem] bg-slate-950/95 border-t-2 border-yellow-400 shadow-[0_-10px_30px_rgba(255,215,0,0.15)] flex justify-around items-center px-4">
+<button class="flex flex-col items-center justify-center text-yellow-400 scale-110">
+<span class="material-symbols-outlined text-xl">forum</span>
+<span class="font-['Space_Grotesk'] font-bold text-[9px] tracking-tighter uppercase mt-0.5">Comms</span>
 </button>
-<button class="flex flex-col items-center justify-center text-yellow-400/30 grayscale group hover:grayscale-0 transition-all">
-<span class="material-symbols-outlined text-2xl group-hover:text-cyan-400 transition-all duration-300">visibility</span>
-<span class="font-['Space_Grotesk'] font-bold text-[10px] tracking-tighter uppercase mt-1">Observe</span>
+<button class="flex flex-col items-center justify-center text-cyan-400/50">
+<span class="material-symbols-outlined text-xl">visibility</span>
+<span class="font-['Space_Grotesk'] font-bold text-[9px] tracking-tighter uppercase mt-0.5">Scan</span>
 </button>
-<button class="flex flex-col items-center justify-center text-yellow-400/30 grayscale group hover:grayscale-0 transition-all">
-<span class="material-symbols-outlined text-2xl group-hover:text-cyan-400 transition-all duration-300">logout</span>
-<span class="font-['Space_Grotesk'] font-bold text-[10px] tracking-tighter uppercase mt-1">Leave</span>
+<button class="flex flex-col items-center justify-center text-cyan-400/50">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="font-['Space_Grotesk'] font-bold text-[9px] tracking-tighter uppercase mt-0.5">Exit</span>
 </button>
 </footer>
 
